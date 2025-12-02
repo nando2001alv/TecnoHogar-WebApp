@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/WEB-INF/glassfish-web.xml</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/dao/AdministradorDAO.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/dao/impl/VentaDAOImpl.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/controller/CarritoServlet.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/model/Venta.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/index.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/WEB-INF/web.xml</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/dao/impl/ClienteDAOImpl.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/home_cliente.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/controller/DescargarBoletaServlet.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/model/VentaDetalle.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/dao/impl/AdministradorDAOImpl.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/home_admin.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/login_cliente.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/registro_admin.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/dao/VentaDAO.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/registro_cliente.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/controller/CheckoutServlet.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/tarjeta.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/web/login_admin.html</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/java/com/tecnohogar/dao/impl/ProductoDAOImpl.java</file>
+            <file>file:/C:/ProyectoTenoHogar/WebTecnoHogar1/src/conf/MANIFEST.MF</file>
+        </group>
+    </open-files>
+</project-private>

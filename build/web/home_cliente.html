@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tienda - TecnoHogar</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1020'/><g transform='translate(50,50)'><circle cx='0' cy='-15' r='8' fill='%236496ff'/><path d='M -10 5 L -5 -5 L 5 -5 L 10 5 Z' fill='%236496ff' stroke='%236496ff' stroke-width='1.5'/><rect x='-12' y='8' width='24' height='12' fill='%236496ff' rx='2'/><circle cx='-6' cy='14' r='2' fill='%230b1020'/><circle cx='6' cy='14' r='2' fill='%230b1020'/></g></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <style>
+    body { 
+      background: linear-gradient(135deg, #0b1020 0%, #1f2a44 50%, #0b1020 100%); 
+      color: #f5f7fb; 
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .navbar {
+      background: rgba(11, 16, 32, 0.95) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .card { 
+      border-radius: 0; 
+      background: rgba(255, 255, 255, 0.05); 
+      border: 1px solid rgba(255, 255, 255, 0.08); 
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    
+    .card-title {
+      color: #e0e7ff !important;
+      font-weight: 500;
+    }
+    
+    .prod-img { 
+      width: 100%; 
+      height: 220px; 
+      object-fit: cover; 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    
+    .sin-imagen { 
+      height: 220px; 
+      background: rgba(255, 255, 255, 0.05); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      color: #8fa8e6; 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      flex-direction: column;
+    }
+    
+    .btn, .form-control { 
+      border-radius: 0; 
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: rgba(13, 110, 253, 0.2);
+      border-color: rgba(13, 110, 253, 0.4);
+      color: #cfe2ff;
+    }
+    
+    .btn-primary:hover {
+      background: rgba(13, 110, 253, 0.3);
+      border-color: rgba(13, 110, 253, 0.7);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+    }
+    
+    .btn-success {
+      background: rgba(25, 135, 84, 0.2);
+      border-color: rgba(25, 135, 84, 0.4);
+      color: #d1e7dd;
+    }
+    
+    .btn-success:hover {
+      background: rgba(25, 135, 84, 0.3);
+      border-color: rgba(25, 135, 84, 0.7);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(25, 135, 84, 0.2);
+    }
+    
+    .btn-outline-light {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #e0e7ff;
+    }
+    
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+    
+    .btn-outline-info {
+      background: rgba(13, 202, 240, 0.1);
+      border-color: rgba(13, 202, 240, 0.4);
+      color: #cff4fc;
+    }
+    
+    .btn-outline-info:hover {
+      background: rgba(13, 202, 240, 0.2);
+      border-color: rgba(13, 202, 240, 0.7);
+      color: #ffffff;
+    }
+    
+    .btn-danger {
+      background: rgba(220, 53, 69, 0.2);
+      border-color: rgba(220, 53, 69, 0.4);
+      color: #f8d7da;
+    }
+    
+    .btn-danger:hover {
+      background: rgba(220, 53, 69, 0.3);
+      border-color: rgba(220, 53, 69, 0.7);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+    }
+    
+    .price { 
+      font-weight: 700; 
+      color: #dceeff; 
+      font-size: 1.2rem;
+    }
+    
+    .form-control { 
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f5f7fb;
+      padding: 8px 12px;
+    }
+    
+    .form-control:focus {
+      box-shadow: 0 0 0 2px rgba(100, 150, 255, 0.3);
+      border-color: rgba(100, 150, 255, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    
+    .modal-content {
+      background: rgba(15, 23, 36, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0;
+      color: #f5f7fb;
+    }
+    
+    .modal-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .modal-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .table {
+      color: #f5f7fb;
+      margin-bottom: 0;
+    }
+    
+    .table-dark {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .table thead th {
+      border-bottom: 2px solid #374a71;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cfe0ff;
+      font-weight: 600;
+      padding: 12px 8px;
+    }
+    
+    .table tbody td {
+      padding: 10px 8px;
+      border-color: rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+    
+    .table-striped tbody tr:nth-of-type(odd) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+    
+    .table-striped tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .badge-cart {
+      background: rgba(220, 53, 69, 0.8);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-left: 5px;
+    }
+    
+    .navbar-brand {
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+    
+    .navbar-brand i {
+      margin-right: 8px;
+      color: rgba(100, 150, 255, 0.8);
+    }
+    
+    h3 {
+      font-weight: 300;
+      color: #e0e7ff;
+      margin-bottom: 1.5rem;
+    }
+    
+    .product-description {
+      font-size: 0.9rem;
+      color: #b8c7e8;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .action-buttons .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+    
+    .qty-input {
+      max-width: 80px;
+    }
+    
+    #productCount {
+      color: #ffffff !important;
+      font-weight: 500;
+    }
+    
+    .toast-container {
+      z-index: 9999;
+    }
+    
+    @media (max-width: 768px) {
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .action-buttons .btn {
+        width: 100%;
+      }
+      
+      .qty-input {
+        max-width: 100%;
+      }
+    }
+        
+    footer {
+      background: rgba(11, 16, 32, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3rem 0 1rem;
+      margin-top: 4rem;
+      text-align: center;
+      color: #8fa8e6;
+    }
+    
+    footer p {
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+    
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    footer a {
+      color: #8fa8e6;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    footer a:hover {
+      color: #cfe0ff;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand">
+        <i class="fas fa-laptop-house"></i>TecnoHogar - Tienda
+      </span>
+      <div class="d-flex align-items-center">
+        <button id="verCarrito" class="btn btn-outline-light btn-sm me-2">
+          <i class="fas fa-shopping-cart me-1"></i>Carrito 
+          <span id="cartCount" class="badge-cart">0</span>
+        </button>
+        <button id="cerrarCliente" class="btn btn-outline-light btn-sm">
+          <i class="fas fa-sign-out-alt me-1"></i>Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <h3 id="bienv">Cargando productos...</h3>
+      <div class="text-end">
+                <div class="d-flex align-items-center gap-3" style="flex: 1; max-width: 600px;">
+        <div class="input-group">
+          <span class="input-group-text" style="background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); color: #e0e7ff;">
+            <i class="fas fa-search"></i>
+          </span>
+          <input type="text" id="buscadorProductos" class="form-control" placeholder="Buscar productos..." style="font-size: 1rem; padding: 12px;">
+        </div>
+        <small class="text-muted" id="productCount" style="white-space: nowrap; color: #ffffff;">0 productos disponibles</small>
+
+
+      </div>
+    </div>
+    
+    <div id="catalogo" class="row g-4"></div>
+    
+    <div id="catalogoVacio" class="text-center py-5" style="display: none;">
+      <i class="fas fa-inbox fa-3x mb-3" style="color: #8fa8e6;"></i>
+      <h4 class="text-muted">No hay productos disponibles</h4>
+      <p class="text-muted">Vuelve más tarde para ver nuestros productos</p>
+    </div>
+  </div>
+
+  <!-- Modal carrito -->
+  <div class="modal fade" tabindex="-1" id="modalCarrito">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-shopping-cart me-2"></i>Carrito de Compras</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalBodyCarrito">
+          <div id="carritoVacio" class="text-center py-4">
+            <i class="fas fa-shopping-cart fa-2x mb-3" style="color: #8fa8e6;"></i>
+            <p class="text-muted">Tu carrito está vacío</p>
+          </div>
+          <div id="carritoContenido" style="display: none;">
+            <div class="table-responsive">
+              <table class="table table-dark table-striped">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th width="100">Cantidad</th>
+                    <th width="120">Precio Unit.</th>
+                    <th width="120">Subtotal</th>
+                    <th width="60"></th>
+                  </tr>
+                </thead>
+                <tbody id="carritoItems"></tbody>
+              </table>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary">
+              <div class="row">
+                <div class="col-md-6">
+                  <p class="mb-1">Subtotal: <span id="carritoSubtotal" class="float-end">S/ 0.00</span></p>
+                  <p class="mb-1">IGV (18%): <span id="carritoIgv" class="float-end">S/ 0.00</span></p>
+                  <p class="h5 mb-0">Total: <span id="carritoTotal" class="float-end">S/ 0.00</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btnIrPagar" class="btn btn-success" disabled>
+            <i class="fas fa-credit-card me-2"></i>Ir a pagar
+          </button>
+          <button class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fas fa-shopping-bag me-2"></i>Seguir comprando
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal descripción -->
+  <div class="modal fade" tabindex="-1" id="modalDescripcion">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-info-circle me-2"></i>Descripción del Producto</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalBodyDescripcion">
+          <div class="text-center mb-3" id="descripcionImagen"></div>
+          <p id="descripcionTexto" class="mb-0"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container para mensajes -->
+  <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+  <footer>
+    <div class="container-fluid px-0">
+      <div class="container">
+        <div class="footer-links">
+          <a href="index.html">
+            <i class="fas fa-home me-1"></i>Inicio
+          </a>
+          <a href="#">
+            <i class="fas fa-question-circle me-1"></i>Ayuda
+          </a>
+          <a href="#">
+            <i class="fas fa-shield-alt me-1"></i>Privacidad
+          </a>
+          <a href="#">
+            <i class="fas fa-envelope me-1"></i>Contacto
+          </a>
+        </div>
+        <p><strong>TecnoHogar</strong> - Tu tienda de electrónica para el hogar</p>
+        <p>© 2025 Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// Función para manejar errores de imágenes
+function manejarErrorImagen(imgElement) {
+    imgElement.style.display = 'none';
+    imgElement.parentNode.innerHTML = `
+        <div class="sin-imagen">
+            <i class="fas fa-image fa-2x"></i>
+            <div>Sin imagen</div>
+        </div>
+    `;
+}
+
+function actualizarContador() {
+  $.ajax({ 
+    url:'CarritoServlet', 
+    method:'GET', 
+    dataType:'json', 
+    success:function(resp){ 
+      if(resp.estado==='ok'){ 
+        var items = resp.data.items || []; 
+        var count = items.length; 
+        $('#cartCount').text(count);
+        
+        // Validar cantidad total para habilitar/deshabilitar pagar
+        const cantidadTotal = items.reduce((acc, item) => acc + (parseInt(item.cantidad) || 0), 0);
+        if (cantidadTotal > 0) {
+          $('#btnIrPagar').prop('disabled', false);
+        } else {
+          $('#btnIrPagar').prop('disabled', true);
+        }
+      } 
+    },
+    error: function() {
+      console.error('Error al actualizar contador del carrito');
+    }
+  });
+}
+
+function mostrarMensaje(texto, tipo = 'info') {
+  // Crear toast de Bootstrap para mostrar mensajes
+  const toastContainer = document.getElementById('toastContainer') || (() => {
+    const container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container position-fixed top-0 end-0 p-3';
+    document.body.appendChild(container);
+    return container;
+  })();
+  
+  const toastId = 'toast-' + Date.now();
+  const bgClass = tipo === 'success' ? 'bg-success' : 
+                  tipo === 'error' ? 'bg-danger' : 
+                  tipo === 'warning' ? 'bg-warning' : 'bg-info';
+  
+  const toastHTML = `
+    <div id="${toastId}" class="toast align-items-center text-white ${bgClass} border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">${texto}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  `;
+  
+  // Usar insertAdjacentHTML en lugar de innerHTML para evitar re-render completo
+  toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+  const toastElement = document.getElementById(toastId);
+  const toast = new bootstrap.Toast(toastElement);
+  toast.show();
+  
+  // Eliminar el toast del DOM después de que se oculte
+  toastElement.addEventListener('hidden.bs.toast', function () {
+    this.remove();
+  });
+}
+
+$(document).ready(function(){
+  // Verificar sesión cliente (ajustado para cliente)
+  $.ajax({ 
+    url:'SesionClienteServlet',  // ✅ CORREGIDO: Servlet correcto para cliente
+    method:'GET', 
+    dataType:'json', 
+    success:function(){}, 
+    error:function(){
+      console.warn('Error verificando sesión de cliente');
+    } 
+  });
+
+  // Cargar contador del carrito
+  $.ajax({ 
+    url:'CarritoServlet', 
+    method:'GET', 
+    dataType:'json', 
+    success:function(resp){
+      if(resp.estado==='ok'){ 
+        $('#cartCount').text((resp.data.items||[]).length); 
+      }
+    },
+    error: function() {
+      console.error('Error cargando contador del carrito');
+    }
+  });
+
+  // Cargar productos
+  $.ajax({
+    url: 'ProductoServlet',
+    method: 'GET',
+    dataType: 'json',
+    success: function(resp){
+      if(resp.estado === 'ok') {
+        $('#bienv').text('Productos Disponibles');
+        var html = '';
+        var productos = resp.data.productos || [];
+        
+        if (productos.length === 0) {
+          $('#catalogo').hide();
+          $('#catalogoVacio').show();
+          $('#productCount').text('0 productos disponibles');
+        } else {
+          $('#catalogo').show();
+          $('#catalogoVacio').hide();
+          $('#productCount').text(productos.length + ' producto' + (productos.length !== 1 ? 's' : '') + ' disponible' + (productos.length !== 1 ? 's' : ''));
+          
+          productos.forEach(function(p){
+            // ✅ CORREGIDO: Manejo seguro de imagenRuta
+            const imagenName = p.imagenRuta ? p.imagenRuta.split('/').pop() : null;
+            
+            var img = imagenName ? 
+              '<img src="uploads/' + imagenName + '" class="prod-img" alt="' + p.nombre + '" onerror="manejarErrorImagen(this)">' : 
+              '<div class="sin-imagen"><i class="fas fa-image fa-2x"></i><div>Sin imagen</div></div>';
+              
+            html += '<div class="col-lg-4 col-md-6">' +
+                      '<div class="card h-100">' +
+                        img +
+                        '<div class="card-body d-flex flex-column">' +
+                          '<h5 class="card-title">' + p.nombre + '</h5>' +
+                          '<p class="price mb-2">S/ ' + Number(p.precio).toFixed(2) + '</p>' +
+                          '<p class="product-description mb-3 flex-grow-1">' + (p.descripcion || 'Sin descripción disponible') + '</p>' +
+                          '<div class="action-buttons mt-auto">' +
+                            '<div class="d-flex gap-2 mb-2">' +
+                              '<input type="number" min="1" value="1" class="form-control qty-input qty" data-id="' + p.id + '">' +
+                              '<button class="btn btn-primary btn-add" data-id="' + p.id + '" data-nombre="' + p.nombre + '">' +
+                                '<i class="fas fa-cart-plus me-1"></i>Añadir' +
+                              '</button>' +
+                            '</div>' +
+                            '<button class="btn btn-outline-info btn-desc w-100" data-img="' + (p.imagenRuta || '') + '" data-desc="' + (p.descripcion || '') + '" data-nombre="' + p.nombre + '">' +
+                              '<i class="fas fa-info-circle me-1"></i>Descripción' +
+                            '</button>' +
+                          '</div>' +
+                        '</div>' +
+                      '</div>' +
+                    '</div>';
+          });
+          $('#catalogo').html(html);
+        }
+      } else { 
+        $('#catalogo').html('<div class="col-12"><div class="alert alert-danger">' + (resp.mensaje || 'Error cargando productos') + '</div></div>'); 
+      }
+    },
+    error: function(){ 
+      $('#catalogo').html('<div class="col-12"><div class="alert alert-danger">Error cargando productos</div></div>'); 
+    }
+  });
+
+  // ✅ CORREGIDO: Handler para añadir al carrito
+  $(document).on('click', '.btn-add', function(){
+    var id = $(this).data('id');
+    var nombre = $(this).data('nombre');
+    var qty = $(this).closest('.card').find('.qty').val() || 1;
+    
+    // Validar cantidad
+    if (qty < 1) {
+      mostrarMensaje('La cantidad debe ser al menos 1', 'warning');
+      return;
+    }
+    
+    // Mostrar loading en el botón
+    var btn = $(this);
+    var originalText = btn.html();
+    btn.html('<i class="fas fa-spinner fa-spin me-1"></i>Añadiendo...').prop('disabled', true);
+    
+    $.ajax({
+      url: 'CarritoServlet',
+      method: 'POST',
+      dataType: 'json',
+      data: { action: 'add', productoId: id, cantidad: qty },
+      success: function(resp){
+        btn.html(originalText).prop('disabled', false);
+        
+        if(resp.estado === 'ok'){ 
+          mostrarMensaje('✓ ' + resp.mensaje, 'success');
+          actualizarContador(); 
+        } else {
+          mostrarMensaje('✗ ' + resp.mensaje, 'error');
+        }
+      },
+      error: function(){ 
+        btn.html(originalText).prop('disabled', false);
+        mostrarMensaje('✗ Error en servidor', 'error'); 
+      }
+    });
+  });
+
+  // Ver carrito
+  $('#verCarrito').on('click', function(){
+    $.ajax({
+      url:'CarritoServlet',
+      method:'GET',
+      dataType:'json',
+      success:function(resp){
+        if(resp.estado==='ok'){
+          var items = resp.data.items || [];
+          var subtotal = resp.data.subtotal || 0;
+          var igv = resp.data.igv || 0;
+          var total = resp.data.total || 0;
+          
+          if (items.length === 0) {
+            $('#carritoVacio').show();
+            $('#carritoContenido').hide();
+            $('#btnIrPagar').prop('disabled', true);
+          } else {
+            $('#carritoVacio').hide();
+            $('#carritoContenido').show();
+            
+            // ✅ CORREGIDO: Validar cantidad total para habilitar pagar
+            const cantidadTotal = items.reduce((acc, item) => acc + (parseInt(item.cantidad) || 0), 0);
+            $('#btnIrPagar').prop('disabled', cantidadTotal === 0);
+            
+            var html = '';
+            items.forEach(function(it){
+              html += '<tr>' +
+                        '<td>' + (it.nombre || 'Producto') + '</td>' +
+                        '<td>' + (it.cantidad || 0) + '</td>' +
+                        '<td>S/ ' + Number(it.precioUnitario || 0).toFixed(2) + '</td>' +
+                        '<td>S/ ' + Number(it.subtotal || 0).toFixed(2) + '</td>' +
+                        '<td>' +
+                          '<button class="btn btn-sm btn-danger btn-rc" data-id="' + it.productoId + '" title="Eliminar">' +
+                            '<i class="fas fa-trash"></i>' +
+                          '</button>' +
+                        '</td>' +
+                      '</tr>';
+            });
+            $('#carritoItems').html(html);
+            $('#carritoSubtotal').text('S/ ' + Number(subtotal).toFixed(2));
+            $('#carritoIgv').text('S/ ' + Number(igv).toFixed(2));
+            $('#carritoTotal').text('S/ ' + Number(total).toFixed(2));
+          }
+          
+          var modal = new bootstrap.Modal(document.getElementById('modalCarrito'));
+          modal.show();
+        } else {
+          mostrarMensaje('✗ ' + (resp.mensaje || 'Error cargando carrito'), 'error');
+        }
+      },
+      error: function() {
+        mostrarMensaje('✗ Error de conexión al cargar carrito', 'error');
+      }
+    });
+  });
+
+  // Remover item del carrito
+  $(document).on('click', '.btn-rc', function(){
+    var id = $(this).data('id');
+    
+    $.ajax({
+      url:'CarritoServlet',
+      method:'POST',
+      dataType:'json',
+      data: { action:'remove', productoId: id },
+      success: function(resp){ 
+        if(resp.estado==='ok'){ 
+          mostrarMensaje('✓ ' + resp.mensaje, 'success'); 
+          $('#verCarrito').click(); // Recargar carrito
+          actualizarContador(); 
+        } else {
+          mostrarMensaje('✗ ' + resp.mensaje, 'error');
+        }
+      },
+      error: function() {
+        mostrarMensaje('✗ Error eliminando producto', 'error');
+      }
+    });
+  });
+
+  // Mostrar descripción del producto
+  $(document).on('click', '.btn-desc', function(){
+    var img = $(this).data('img');
+    var desc = $(this).data('desc');
+    var nombre = $(this).data('nombre');
+    
+    $('#descripcionTexto').text(desc || 'No hay descripción disponible para este producto.');
+    
+    if (img) {
+      const imagenName = img.split('/').pop();
+      $('#descripcionImagen').html('<img src="uploads/' + imagenName + '" class="img-fluid" style="max-height: 200px;" alt="' + nombre + '" onerror="this.style.display=\'none\'; this.parentNode.innerHTML=\'<div class=\'sin-imagen mx-auto\' style=\'width: 200px; height: 150px;\'><i class=\'fas fa-image fa-2x\'></i><div>Sin imagen</div></div>\'">');
+    } else {
+      $('#descripcionImagen').html('<div class="sin-imagen mx-auto" style="width: 200px; height: 150px;"><i class="fas fa-image fa-2x"></i><div>Sin imagen</div></div>');
+    }
+    
+    var modal = new bootstrap.Modal(document.getElementById('modalDescripcion'));
+    modal.show();
+  });
+
+  // Ir a pagar
+  $('#btnIrPagar').on('click', function(){
+    window.location.href = 'tarjeta.html';
+  });
+
+  // Cerrar sesión cliente
+  $('#cerrarCliente').on('click', function(){
+    if (confirm('¿Está seguro de cerrar sesión?')) {
+      $.ajax({ 
+        url:'CerrarSesionServlet', 
+        method:'POST', 
+        dataType:'json', 
+        success:function(resp){ 
+          if(resp.estado==='ok') {
+            window.location.href='login_cliente.html'; 
+          } else {
+            mostrarMensaje('✗ ' + resp.mensaje, 'error');
+          }
+        },
+        error: function() {
+          mostrarMensaje('✗ Error cerrando sesión', 'error');
+        }
+      });
+    }
+  });
+    // Buscador de productos
+  $('#buscadorProductos').on('keyup', function(){
+    var termino = $(this).val().toLowerCase().trim();
+    
+    if (termino === '') {
+      // Mostrar todos los productos
+      $('#catalogo .col-lg-4').show();
+      actualizarContadorProductos();
+    } else {
+      // Filtrar productos
+      var encontrados = 0;
+      $('#catalogo .col-lg-4').each(function(){
+        var nombre = $(this).find('.card-title').text().toLowerCase();
+        var descripcion = $(this).find('.product-description').text().toLowerCase();
+        
+        if (nombre.includes(termino) || descripcion.includes(termino)) {
+          $(this).show();
+          encontrados++;
+        } else {
+          $(this).hide();
+        }
+      });
+      
+      // Actualizar contador
+      $('#productCount').text(encontrados + ' producto' + (encontrados !== 1 ? 's' : '') + ' encontrado' + (encontrados !== 1 ? 's' : ''));
+      
+      // Mostrar mensaje si no hay resultados
+      if (encontrados === 0) {
+        if ($('#sinResultados').length === 0) {
+          $('#catalogo').after('<div id="sinResultados" class="text-center py-5"><i class="fas fa-search fa-3x mb-3" style="color: #8fa8e6;"></i><h4 class="text-muted">No se encontraron productos</h4><p class="text-muted">Intenta con otro término de búsqueda</p></div>');
+        }
+        $('#sinResultados').show();
+      } else {
+        $('#sinResultados').hide();
+      }
+    }
+  });
+  
+  // Función auxiliar para actualizar contador de productos visibles
+  function actualizarContadorProductos() {
+    var totalVisible = $('#catalogo .col-lg-4:visible').length;
+    $('#productCount').text(totalVisible + ' producto' + (totalVisible !== 1 ? 's' : '') + ' disponible' + (totalVisible !== 1 ? 's' : ''));
+    $('#sinResultados').hide();
+  }
+});
+</script>
+
+<!-- ✅ CORREGIDO: Bootstrap JS agregado -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

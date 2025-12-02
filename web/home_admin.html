@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel Administrador - TecnoHogar</title>
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1020'/><g transform='translate(50,50)'><circle cx='0' cy='-15' r='8' fill='%236496ff'/><path d='M -10 5 L -5 -5 L 5 -5 L 10 5 Z' fill='%236496ff' stroke='%236496ff' stroke-width='1.5'/><rect x='-12' y='8' width='24' height='12' fill='%236496ff' rx='2'/><circle cx='-6' cy='14' r='2' fill='%230b1020'/><circle cx='6' cy='14' r='2' fill='%230b1020'/></g></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <style>
+    body { 
+      background: linear-gradient(135deg, #0b1020 0%, #1f2a44 50%, #0b1020 100%); 
+      color: #f5f7fb; 
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .navbar {
+      background: rgba(11, 16, 32, 0.95) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .main-container {
+      min-height: calc(100vh - 76px);
+      padding: 2rem 0;
+    }
+    
+    .card { 
+      border-radius: 0; 
+      background: rgba(255, 255, 255, 0.05); 
+      border: 1px solid rgba(255, 255, 255, 0.08); 
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    
+    .form-section { 
+      background: rgba(255, 255, 255, 0.03); 
+      padding: 1.5rem; 
+      border: 1px solid rgba(255, 255, 255, 0.04); 
+      margin-bottom: 2rem; 
+    }
+    
+    .form-control { 
+      border-radius: 0; 
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f5f7fb;
+      padding: 10px 12px;
+    }
+    
+    .form-control:focus {
+      box-shadow: 0 0 0 2px rgba(100, 150, 255, 0.3);
+      border-color: rgba(100, 150, 255, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    
+    .form-control::placeholder {
+      color: #a0aec0;
+    }
+    
+    .form-label {
+      color: #cfe0ff;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    
+    .btn { 
+      border-radius: 0; 
+      font-weight: 500;
+      padding: 10px 20px;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+    
+    .btn-success {
+      background: rgba(25, 135, 84, 0.2);
+      border-color: rgba(25, 135, 84, 0.4);
+      color: #d1e7dd;
+    }
+    
+    .btn-success:hover {
+      background: rgba(25, 135, 84, 0.3);
+      border-color: rgba(25, 135, 84, 0.7);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(25, 135, 84, 0.2);
+    }
+    
+    .btn-primary {
+      background: rgba(13, 110, 253, 0.2);
+      border-color: rgba(13, 110, 253, 0.4);
+      color: #cfe2ff;
+    }
+    
+    .btn-primary:hover {
+      background: rgba(13, 110, 253, 0.3);
+      border-color: rgba(13, 110, 253, 0.7);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+    }
+    
+    .btn-warning {
+      background: rgba(255, 193, 7, 0.2);
+      border-color: rgba(255, 193, 7, 0.4);
+      color: #fff3cd;
+    }
+    
+    .btn-warning:hover {
+      background: rgba(255, 193, 7, 0.3);
+      border-color: rgba(255, 193, 7, 0.7);
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background: rgba(108, 117, 125, 0.2);
+      border-color: rgba(108, 117, 125, 0.4);
+      color: #e2e3e5;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(108, 117, 125, 0.3);
+      border-color: rgba(108, 117, 125, 0.7);
+      transform: translateY(-1px);
+    }
+    
+    .btn-danger {
+      background: rgba(220, 53, 69, 0.2);
+      border-color: rgba(220, 53, 69, 0.4);
+      color: #f8d7da;
+    }
+    
+    .btn-danger:hover {
+      background: rgba(220, 53, 69, 0.3);
+      border-color: rgba(220, 53, 69, 0.7);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+    }
+    
+    .btn-outline-light {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #e0e7ff;
+    }
+    
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+    
+    .img-prod { 
+      width: 80px; 
+      height: 80px; 
+      object-fit: cover; 
+      border: 1px solid rgba(255, 255, 255, 0.06); 
+    }
+    
+    .sin-foto { 
+      width: 80px; 
+      height: 80px; 
+      background: rgba(255, 255, 255, 0.05); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      color: #6c757d; 
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    
+    .table {
+      color: #f5f7fb;
+      margin-bottom: 0;
+    }
+    
+    .table-dark {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .table thead th {
+      border-bottom: 2px solid #374a71;
+      background: rgba(255, 255, 255, 0.05);
+      color: #cfe0ff;
+      font-weight: 600;
+      padding: 12px 8px;
+      font-size: 0.85rem;
+    }
+    
+    .table tbody td {
+      padding: 10px 8px;
+      border-color: rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+    
+    .table-striped tbody tr:nth-of-type(odd) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+    
+    .table-striped tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    h3 {
+      font-weight: 300;
+      color: #e0e7ff;
+      margin-bottom: 1rem;
+    }
+    
+    h5 {
+      color: #cfe0ff;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    
+    #saludo {
+      color: #b8c7e8;
+      font-size: 1rem;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .action-buttons .btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+    
+    .navbar-brand {
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+    
+    .navbar-brand i {
+      margin-right: 8px;
+      color: rgba(100, 150, 255, 0.8);
+    }
+    
+    small.text-muted {
+      color: #8fa8e6 !important;
+      font-size: 0.8rem;
+    }
+    
+    hr {
+      border-color: rgba(255, 255, 255, 0.1);
+      margin: 2rem 0;
+    }
+    
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 1rem 0;
+      }
+      
+      .card {
+        margin: 0 10px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .btn-group-vertical .btn {
+        margin-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand">
+        <i class="fas fa-laptop-house"></i>TecnoHogar - Panel Admin
+      </span>
+      <div class="d-flex align-items-center">
+        <span class="text-light me-3 d-none d-md-block" id="userInfo">Bienvenido</span>
+        <button id="btnCerrar" class="btn btn-outline-light btn-sm">
+          <i class="fas fa-sign-out-alt me-1"></i>Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <div class="container">
+      <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3><i class="fas fa-boxes me-2"></i>Gestión de Productos</h3>
+            <p id="saludo" class="mb-0">Cargando...</p>
+          </div>
+          <div class="text-end">
+            <small class="text-muted">CRUD Completo</small>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h5><i class="fas fa-edit me-2"></i>Agregar / Actualizar Producto</h5>
+          <form id="formProducto" enctype="multipart/form-data">
+            <input type="hidden" id="codigoOriginal" name="codigoOriginal">
+            <div class="row">
+              <div class="col-md-3 mb-3">
+                <label class="form-label">Código (único)</label>
+                <input type="text" id="codigo" name="codigo" class="form-control" placeholder="P001" required>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Nombre del Producto</label>
+                <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Nombre del producto" required>
+              </div>
+              <div class="col-md-5 mb-3">
+                <label class="form-label">Precio (S/)</label>
+                <input type="number" step="0.01" min="0" id="precio" name="precio" class="form-control" placeholder="0.00" required>
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label">Stock</label>
+                <input type="number" min="0" id="stock" name="stock" class="form-control" placeholder="0" required>
+              </div>
+              <div class="col-md-9 mb-3">
+                <label class="form-label">Descripción</label>
+                <input type="text" id="descripcion" name="descripcion" class="form-control" placeholder="Descripción del producto">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Imagen del Producto</label>
+                <input type="file" id="imagen" name="imagen" accept=".png,.jpg,.jpeg" class="form-control">
+                <small class="text-muted">Formatos: PNG, JPG, JPEG. Máximo 5MB</small>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Vista Previa</label>
+                <div id="vistaPrevia" class="sin-foto">Sin imagen</div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2 flex-wrap">
+              <button id="btnCrear" class="btn btn-success">
+                <i class="fas fa-plus me-2"></i>Ingresar Producto
+              </button>
+              <button id="btnActualizar" class="btn btn-primary" style="display:none;">
+                <i class="fas fa-save me-2"></i>Actualizar Producto
+              </button>
+              <button id="btnCancelar" class="btn btn-warning" style="display:none;">
+                <i class="fas fa-times me-2"></i>Cancelar
+              </button>
+              <button id="btnLimpiar" type="button" class="btn btn-secondary">
+                <i class="fas fa-broom me-2"></i>Limpiar
+              </button>
+            </div>
+            <div id="mensajeForm" class="mt-3"></div>
+          </form>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5><i class="fas fa-list me-2"></i>Lista de Productos</h5>
+          <small class="text-muted" id="contadorProductos">0 productos</small>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table table-dark table-striped" id="tablaProductos">
+            <thead>
+              <tr>
+                <th width="100">Imagen</th>
+                <th width="120">Código</th>
+                <th>Nombre</th>
+                <th width="120">Precio</th>
+                <th width="100">Stock</th>
+                <th>Descripción</th>
+                <th width="150">Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+// Variable global para controlar el modo edición
+var modoEdicion = false;
+
+function mostrarMensaje(selector, texto, tipo='info', tiempo=3000) {
+  var colores = {
+    'success': 'text-success',
+    'error': 'text-danger', 
+    'warning': 'text-warning',
+    'info': 'text-info'
+  };
+  $(selector).removeClass('text-success text-danger text-warning text-info')
+             .addClass(colores[tipo] || 'text-info')
+             .text(texto);
+  if (tiempo > 0) setTimeout(() => $(selector).text(''), tiempo);
+}
+
+function validarFormulario() {
+  var codigo = $('#codigo').val().trim();
+  var nombre = $('#nombre').val().trim();
+  var precio = parseFloat($('#precio').val());
+  var stock = parseInt($('#stock').val());
+  
+  if(!codigo) { 
+    mostrarMensaje('#mensajeForm', 'Código es obligatorio', 'error'); 
+    return false; 
+  }
+  if(!nombre) { 
+    mostrarMensaje('#mensajeForm', 'Nombre es obligatorio', 'error'); 
+    return false; 
+  }
+  if(isNaN(precio) || precio < 0) { 
+    mostrarMensaje('#mensajeForm', 'Precio debe ser un número positivo', 'error'); 
+    return false; 
+  }
+  if(isNaN(stock) || stock < 0) { 
+    mostrarMensaje('#mensajeForm', 'Stock debe ser un número positivo', 'error'); 
+    return false; 
+  }
+  
+  // Validación de archivo
+  var file = $('#imagen')[0].files[0];
+  if(file) {
+    var ext = file.name.split('.').pop().toLowerCase();
+    if($.inArray(ext, ['png','jpg','jpeg']) === -1) { 
+      mostrarMensaje('#mensajeForm', 'Solo se permiten imágenes PNG, JPG o JPEG', 'error'); 
+      return false; 
+    }
+    if(file.size > 5 * 1024 * 1024) { 
+      mostrarMensaje('#mensajeForm', 'La imagen no debe exceder 5MB', 'error'); 
+      return false; 
+    }
+  }
+  return true;
+}
+
+function mostrarVistaPrevia(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      $('#vistaPrevia').html('<img src="' + e.target.result + '" class="img-prod" alt="Vista previa">');
+    }
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function listarProductos() {
+  $.ajax({
+    url: 'ProductoServlet',
+    method: 'GET',
+    dataType: 'json',
+    success: function(resp){
+      if(resp.estado === 'ok') {
+        var filas = '';
+        var productos = resp.data.productos || [];
+        
+        productos.forEach(function(p){
+          var imgHtml;
+          if (p.imagenRuta) {
+            imgHtml = '<img class="img-prod" src="uploads/' + p.imagenRuta.split('/').pop() + '" alt="' + escapeHtml(p.nombre) + '" onerror="this.style.display=\'none\'; this.parentNode.innerHTML=\'<div class=\\\'sin-foto\\\'>Error imagen</div>\'">';
+          } else {
+            imgHtml = '<div class="sin-foto">Sin foto</div>';
+          }
+          
+          filas += '<tr>' +
+                    '<td>' + imgHtml + '</td>' +
+                    '<td><strong>' + escapeHtml(p.codigo) + '</strong></td>' +
+                    '<td>' + escapeHtml(p.nombre) + '</td>' +
+                    '<td><strong>S/ ' + Number(p.precio).toFixed(2) + '</strong></td>' +
+                    '<td><span class="badge ' + (p.stock > 0 ? 'bg-success' : 'bg-danger') + '">' + p.stock + '</span></td>' +
+                    '<td><small>' + escapeHtml(p.descripcion || 'Sin descripción') + '</small></td>' +
+                    '<td>' +
+                      '<div class="action-buttons">' +
+                        '<button class="btn btn-sm btn-primary btnEditar" data-codigo="' + p.codigo + '" title="Editar">' +
+                          '<i class="fas fa-edit"></i>' +
+                        '</button>' +
+                        '<button class="btn btn-sm btn-danger btnEliminar" data-codigo="' + p.codigo + '" title="Eliminar">' +
+                          '<i class="fas fa-trash"></i>' +
+                        '</button>' +
+                      '</div>' +
+                    '</td>' +
+                  '</tr>';
+        });
+        $('#tablaProductos tbody').html(filas);
+        $('#contadorProductos').text(productos.length + ' producto' + (productos.length !== 1 ? 's' : ''));
+      } else {
+        mostrarMensaje('#mensajeForm', resp.mensaje, 'error');
+      }
+    },
+    error: function(xhr, status, error){
+      console.error('Error al cargar productos:', error);
+      mostrarMensaje('#mensajeForm', 'Error al cargar productos', 'error');
+    }
+  });
+}
+
+function escapeHtml(text) {
+  return $('<div/>').text(text).html();
+}
+
+function activarModoCreacion() {
+  modoEdicion = false;
+  $('#btnCrear').show();
+  $('#btnActualizar').hide();
+  $('#btnCancelar').hide();
+  $('#codigo').prop('readonly', false);
+  $('#codigoOriginal').val('');
+  $('#formProducto')[0].reset();
+  $('#vistaPrevia').html('<div class="sin-foto">Sin imagen</div>');
+  mostrarMensaje('#mensajeForm', 'Modo creación activado', 'info', 2000);
+}
+
+function activarModoEdicion(producto) {
+  modoEdicion = true;
+  $('#btnCrear').hide();
+  $('#btnActualizar').show();
+  $('#btnCancelar').show();
+  
+  $('#codigoOriginal').val(producto.codigo);
+  $('#codigo').val(producto.codigo).prop('readonly', true);
+  $('#nombre').val(producto.nombre);
+  $('#precio').val(parseFloat(producto.precio).toFixed(2));
+  $('#stock').val(producto.stock);
+  $('#descripcion').val(producto.descripcion || '');
+  
+  // Mostrar vista previa de imagen actual
+  if (producto.imagenRuta) {
+    $('#vistaPrevia').html('<img src="uploads/' + producto.imagenRuta.split('/').pop() + '" class="img-prod" alt="Imagen actual" onerror="this.style.display=\'none\'; this.parentNode.innerHTML=\'<div class=\\\'sin-foto\\\'>Error imagen</div>\'">');
+  } else {
+    $('#vistaPrevia').html('<div class="sin-foto">Sin imagen</div>');
+  }
+  
+  mostrarMensaje('#mensajeForm', 'Editando producto: ' + producto.codigo, 'info');
+  $('html, body').animate({scrollTop:0}, 'fast');
+}
+
+function obtenerProductoPorCodigo(codigo) {
+  // Buscar en los productos ya cargados
+  var productos = $('#tablaProductos tbody tr');
+  for (var i = 0; i < productos.length; i++) {
+    var fila = $(productos[i]);
+    if (fila.find('td').eq(1).text() === codigo) {
+      return {
+        codigo: codigo,
+        nombre: fila.find('td').eq(2).text(),
+        precio: parseFloat(fila.find('td').eq(3).text().replace('S/ ', '')),
+        stock: parseInt(fila.find('td').eq(4).text()),
+        descripcion: fila.find('td').eq(5).text(),
+        imagenRuta: fila.find('td').eq(0).find('img').attr('src') || null
+      };
+    }
+  }
+  return null;
+}
+
+$(document).ready(function(){
+  // Mostrar nombre admin
+  $.ajax({
+    url: 'SesionAdministradorServlet',
+    method: 'GET',
+    dataType: 'json',
+    success: function(resp){
+      if(resp.estado === 'ok') {
+        var nombres = resp.data.nombres || 'Administrador';
+        $('#saludo').text('Bienvenido, ' + nombres);
+        $('#userInfo').text('Hola, ' + nombres);
+      } else {
+        window.location.href = 'login_admin.html';
+      }
+    },
+    error: function(){ 
+      window.location.href = 'login_admin.html'; 
+    }
+  });
+
+  // Cargar productos
+  listarProductos();
+
+  // Vista previa de imagen
+  $('#imagen').on('change', function() {
+    mostrarVistaPrevia(this);
+  });
+
+  // Crear producto
+  $('#btnCrear').on('click', function(e){
+    e.preventDefault();
+    if(!validarFormulario()) return;
+    
+    var formData = new FormData($('#formProducto')[0]);
+    formData.append('action', 'create');
+    
+    // Mostrar loading
+    var btn = $(this);
+    var originalText = btn.html();
+    btn.html('<i class="fas fa-spinner fa-spin me-2"></i>Procesando...').prop('disabled', true);
+    
+    $.ajax({
+      url: 'ProductoServlet',
+      method: 'POST',
+      data: formData,
+      processData: false,
+      contentType: false,
+      dataType: 'json',
+      success: function(resp){
+        btn.html(originalText).prop('disabled', false);
+        
+        if(resp.estado === 'ok') {
+          mostrarMensaje('#mensajeForm', resp.mensaje, 'success', 4000);
+          activarModoCreacion();
+          listarProductos();
+        } else if (resp.estado === 'no_sesion') {
+          window.location.href = 'login_admin.html';
+        } else {
+          mostrarMensaje('#mensajeForm', resp.mensaje, 'error', 5000);
+        }
+      },
+      error: function(xhr, status, error){
+        btn.html(originalText).prop('disabled', false);
+        console.error('Error:', error);
+        mostrarMensaje('#mensajeForm', 'Error en el servidor: ' + error, 'error');
+      }
+    });
+  });
+
+  // Actualizar producto
+  $('#btnActualizar').on('click', function(e){
+    e.preventDefault();
+    if(!validarFormulario()) return;
+    
+    var formData = new FormData($('#formProducto')[0]);
+    formData.append('action', 'update');
+    formData.append('codigo', $('#codigoOriginal').val());
+    
+    // Mostrar loading
+    var btn = $(this);
+    var originalText = btn.html();
+    btn.html('<i class="fas fa-spinner fa-spin me-2"></i>Actualizando...').prop('disabled', true);
+    
+    $.ajax({
+      url: 'ProductoServlet',
+      method: 'POST',
+      data: formData,
+      processData: false,
+      contentType: false,
+      dataType: 'json',
+      success: function(resp){
+        btn.html(originalText).prop('disabled', false);
+        
+        if(resp.estado === 'ok') {
+          mostrarMensaje('#mensajeForm', resp.mensaje, 'success', 4000);
+          activarModoCreacion();
+          listarProductos();
+        } else if (resp.estado === 'no_sesion') {
+          window.location.href = 'login_admin.html';
+        } else {
+          mostrarMensaje('#mensajeForm', resp.mensaje, 'error', 5000);
+        }
+      },
+      error: function(xhr, status, error){
+        btn.html(originalText).prop('disabled', false);
+        console.error('Error:', error);
+        mostrarMensaje('#mensajeForm', 'Error en el servidor: ' + error, 'error');
+      }
+    });
+  });
+
+  // Cancelar edición
+  $('#btnCancelar').on('click', function(e){
+    e.preventDefault();
+    activarModoCreacion();
+  });
+
+  // Limpiar formulario
+  $('#btnLimpiar').on('click', function(){ 
+    activarModoCreacion();
+  });
+
+  // Editar producto
+  $('#tablaProductos').on('click', '.btnEditar', function(){
+    var codigo = $(this).data('codigo');
+    var producto = obtenerProductoPorCodigo(codigo);
+    if (producto) {
+      activarModoEdicion(producto);
+    } else {
+      mostrarMensaje('#mensajeForm', 'No se pudo cargar el producto', 'error');
+    }
+  });
+
+  // Eliminar producto
+  $('#tablaProductos').on('click', '.btnEliminar', function(){
+    var codigo = $(this).data('codigo');
+    var productoNombre = $(this).closest('tr').find('td').eq(2).text();
+    
+    if(!confirm('¿Está seguro de eliminar el producto "' + productoNombre + '"? Esta acción no se puede deshacer.')) return;
+    
+    $.ajax({
+      url: 'ProductoServlet',
+      method: 'POST',
+      dataType: 'json',
+      data: { 
+        action: 'delete', 
+        codigo: codigo 
+      },
+      success: function(resp){
+        if(resp.estado === 'ok') {
+          mostrarMensaje('#mensajeForm', resp.mensaje, 'success', 3000);
+          listarProductos();
+        } else if (resp.estado === 'no_sesion') {
+          window.location.href = 'login_admin.html';
+        } else {
+          mostrarMensaje('#mensajeForm', resp.mensaje, 'error', 5000);
+        }
+      },
+      error: function(xhr, status, error){
+        console.error('Error:', error);
+        mostrarMensaje('#mensajeForm', 'Error al eliminar producto', 'error');
+      }
+    });
+  });
+
+  // Cerrar sesión
+  $('#btnCerrar').on('click', function(){
+    if(!confirm('¿Está seguro de cerrar sesión?')) return;
+    
+    $.ajax({
+      url: 'CerrarSesionServlet',
+      method: 'POST',
+      dataType: 'json',
+      success: function(resp){
+        if(resp.estado === 'ok') {
+          window.location.href = 'login_admin.html';
+        } else {
+          alert(resp.mensaje);
+        }
+      },
+      error: function(){
+        alert('Error al cerrar sesión');
+      }
+    });
+  });
+
+  // Inicializar en modo creación
+  activarModoCreacion();
+});
+</script>
+</body>
+</html>
